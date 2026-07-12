@@ -1,10 +1,12 @@
 from person import Person
+from sports import Sports
+from cultural import Cultural
 from prettytable import PrettyTable
 
 MIN_MARKS = 0
 MAX_MARKS = 100
 
-class Student(Person):
+class Student(Person, Sports, Cultural):
 
     total_students = 0
 
