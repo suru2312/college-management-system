@@ -23,6 +23,20 @@ class Student(Person, Sports, Cultural):
         self.fee = {"amount": 50000, "paid": False}
 
         Student.total_students += 1
+    
+    # ---------------- STATIC METHOD ---------------- #
+    
+    @staticmethod
+    def validate_mobile(mobile):
+        if len(mobile) == 10 and mobile.isdigit():
+            return True
+        return False
+
+    @classmethod
+    def from_string(cls, student_string):
+        data = student_string.split(",")
+        return cls(int(data[0]), data[1], int(data[2]), data[3], data[4],
+            data[5], data[6], int(data[7]), {}, {"present": 0, "total_classes": 0})
 
     # ---------------- PROPERTY ---------------- #
 
