@@ -2,6 +2,7 @@ from person import Person
 from student import Student
 from teacher import Teacher
 from prettytable import PrettyTable
+from exceptions import InvalidMarksError, InvalidAgeError, StudentNotFoundError, DuplicateRollNumberError
 
 import database
 
@@ -15,6 +16,11 @@ class Admin(Person):
     # ---------------- STUDENT ---------------- #
 
     def add_student(self, student):
+        for s in database.students:
+            if s.roll_number == student.roll_number:
+                raise DuplicateRollNumberError(
+                    "Roll Number already exists."
+                )
         database.students.append(student)
         print(f"\n{student.name} added successfully.")
 
@@ -47,7 +53,9 @@ class Admin(Person):
             for student in found:
                 student.display()
         else:
-            print("Student not found.")
+            raise StudentNotFoundError(
+                f"Student {student.roll_number} not found."
+            )
 
     def delete_student(self, roll_number):
         for student in database.students:
@@ -55,7 +63,9 @@ class Admin(Person):
                 database.students.remove(student)
                 print("Student deleted successfully.")
                 return
-        print("Student not found.")
+        raise StudentNotFoundError(
+            f"Student {student.roll_number} not found."
+        )
 
     # ---------------- TEACHER ---------------- #
 

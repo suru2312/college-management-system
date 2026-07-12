@@ -2,6 +2,7 @@ from person import Person
 from sports import Sports
 from cultural import Cultural
 from prettytable import PrettyTable
+from exceptions import InvalidMarksError, InvalidAgeError, StudentNotFoundError, DuplicateRollNumberError
 
 MIN_MARKS = 0
 MAX_MARKS = 100
@@ -47,10 +48,10 @@ class Student(Person, Sports, Cultural):
     @subject_marks.setter
     def subject_marks(self, value):
         if not isinstance(value, dict):
-            raise TypeError("Subject marks must be a dictionary.")
+            raise InvalidMarksError("Subject marks must be a dictionary.")
         for subject, marks in value.items():
             if not (MIN_MARKS <= marks <= MAX_MARKS):
-                raise ValueError(f"{subject} marks must be between {MIN_MARKS} and {MAX_MARKS}")
+                raise InvalidMarksError(f"{subject} marks must be between {MIN_MARKS} and {MAX_MARKS}")
         self.__subject_marks = value
 
     # ---------------- METHODS ---------------- #
@@ -124,6 +125,7 @@ class Student(Person, Sports, Cultural):
         print(f"Roll Number : {self.roll_number}")
         print(f"Course      : {self.course}")
         print(f"Semester    : {self.semester}")
+        print(f"Fee Status : {'Paid' if self.fee['paid'] else 'Pending'}")
 
     # ---------------- MAGIC METHODS ---------------- #
 

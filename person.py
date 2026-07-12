@@ -1,3 +1,5 @@
+from exceptions import InvalidMarksError, InvalidAgeError, StudentNotFoundError, DuplicateRollNumberError
+
 class Person:
     """
     Parent class for all people in the college.
@@ -7,6 +9,8 @@ class Person:
         self.person_id = person_id
         self.name = name
         self.age = age
+        if age < 18:
+            raise InvalidAgeError("Age must be 18 or above.")
         self.gender = gender
         self.mobile = mobile
 

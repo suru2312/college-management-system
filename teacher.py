@@ -1,4 +1,5 @@
 from person import Person
+from exceptions import InvalidMarksError, InvalidAgeError, StudentNotFoundError, DuplicateRollNumberError
 
 MIN_MARKS = 0
 MAX_MARKS = 100
@@ -33,10 +34,12 @@ class Teacher(Person):
             return
 
         if MIN_MARKS <= marks <= MAX_MARKS:
-            student.subject_marks[self.subject] = marks
+            updated_marks = student.subject_marks.copy()
+            updated_marks[self.subject] = marks
+            student.subject_marks = updated_marks
             print(f"{student.name}'s {self.subject} marks added successfully.")
         else:
-            raise ValueError("Marks must be between 0 and 100.")
+            raise ("Marks must be between 0 and 100.")
 
     def update_marks(self, student, marks):
         self.add_marks(student, marks)
